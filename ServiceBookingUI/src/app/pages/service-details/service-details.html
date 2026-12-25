@@ -1,0 +1,149 @@
+<div class="details-section">
+
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-area">
+      <a routerLink="/home">Home</a>
+      <span> / </span>
+      <a routerLink="/services">Services</a>
+      <span> / Service Details</span>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="!service" class="loading-box">
+      <div class="spinner-border text-warning"></div>
+      <h5>Loading service details...</h5>
+    </div>
+
+    <!-- Service Details -->
+    <div *ngIf="service" class="service-details-card">
+
+      <div class="row align-items-center g-4">
+
+        <!-- Left Side -->
+        <div class="col-lg-5">
+
+          <div class="service-image-box">
+
+            <div class="service-icon">
+              {{ getServiceIcon(service.name) }}
+            </div>
+
+            <span class="service-badge">
+              ✓ Professional Service
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-lg-7">
+
+          <div class="service-content">
+
+            <span class="section-label">
+              SERVICE DETAILS
+            </span>
+
+            <h1>{{ service.name }}</h1>
+
+            <p class="service-description">
+              {{ service.description }}
+            </p>
+
+            <div class="service-info">
+
+              <div class="info-item">
+                <span class="info-icon">🆔</span>
+                <div>
+                  <small>Service ID</small>
+                  <h5>{{ service.id }}</h5>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">💰</span>
+                <div>
+                  <small>Service Price</small>
+                  <h5>₹{{ service.price }}</h5>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">⭐</span>
+                <div>
+                  <small>Service Quality</small>
+                  <h5>Professional</h5>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="service-actions">
+
+              <button
+                class="book-service-btn"
+                (click)="openBookingForm()"
+                [routerLink]="['/booking-confirm', service.id]">
+
+                Book This Service →
+                
+              </button>
+
+              <a routerLink="/services" class="back-btn">
+                ← Back to Services
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Benefits Section -->
+    <div *ngIf="service" class="benefits-section">
+
+      <div class="text-center mb-4">
+        <span class="section-label">WHY CHOOSE US</span>
+        <h2>We Make Your Life Easier</h2>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="benefit-card">
+            <div>🛡️</div>
+            <h5>Trusted Professionals</h5>
+            <p>Reliable service from skilled professionals.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="benefit-card">
+            <div>⚡</div>
+            <h5>Quick Booking</h5>
+            <p>Book your required service with an easy process.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="benefit-card">
+            <div>💯</div>
+            <h5>Quality Service</h5>
+            <p>We focus on customer satisfaction and quality.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

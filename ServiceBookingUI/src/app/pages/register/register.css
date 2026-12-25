@@ -1,0 +1,187 @@
+.register-page {
+  min-height: 100vh;
+  background: #f3f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(16, 29, 53, 0.12);
+}
+
+.register-left {
+  background: linear-gradient(145deg, #080f1e, #203b63);
+  color: white;
+  padding: 65px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.register-left h1 {
+  color: #ff9f43;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 65px;
+}
+
+.register-left h2 {
+  font-size: 35px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.register-left p {
+  color: #c5cede;
+  line-height: 1.8;
+}
+
+.register-features {
+  margin-top: 35px;
+  line-height: 3;
+  font-weight: 600;
+}
+
+.register-right {
+  padding: 45px;
+}
+
+.back-home {
+  color: #ff9f43;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-right h2 {
+  color: #101d35;
+  font-size: 30px;
+  font-weight: 800;
+  margin-top: 35px;
+}
+
+.subtitle {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  color: #101d35;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #ff9f43;
+  box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.12);
+}
+
+.register-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #ff9f43;
+  color: #101d35;
+  font-weight: 800;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.register-btn:hover {
+  background: #f58b24;
+  transform: translateY(-2px);
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 25px;
+  color: #718096;
+}
+
+.login-link a {
+  color: #ff9f43;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .register-container {
+    grid-template-columns: 1fr;
+  }
+
+  .register-left {
+    padding: 35px;
+  }
+
+  .register-left h1 {
+    margin-bottom: 30px;
+  }
+
+  .register-right {
+    padding: 30px;
+  }
+}
+.error {
+  color: #dc3545;
+  font-size: 12px;
+  display: block;
+  margin-top: 6px;
+}
+
+.form-group input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.form-group input.ng-valid.ng-touched {
+  border-color: #198754;
+}
+
+
+
+
+
+ /* .register-page {
+  background: red !important;
+  min-height: 100vh;
+}
+
+.register-container {
+  background: white;
+  max-width: 1050px;
+  margin: auto;
+} */
+
+
+/* :host {
+  display: block;
+  background: red !important;
+  min-height: 100vh;
+}
+
+.register-page {
+  background: red !important;
+  min-height: 100vh;
+} */

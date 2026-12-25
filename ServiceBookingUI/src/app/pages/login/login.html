@@ -1,0 +1,89 @@
+<div class="login-page">
+  <div class="login-container">
+
+    <div class="login-left">
+      <h1>ServiceBook</h1>
+      <h2>Welcome Back!</h2>
+      <p>
+        Login to your account and manage your home service bookings
+        easily with ServiceBook.
+      </p>
+
+      <div class="login-features">
+        <div>✓ Book Trusted Professionals</div>
+        <div>✓ Manage Your Bookings</div>
+        <div>✓ Track Service Requests</div>
+        <div>✓ Easy & Secure Experience</div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <a routerLink="/" class="back-home">← Back to Home</a>
+
+      <h2>Login to Account</h2>
+      <p class="subtitle">Enter your credentials to continue</p>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            email
+            #emailRef="ngModel">
+
+          <small class="text-danger" *ngIf="emailRef.invalid && emailRef.touched">
+            Please enter a valid email.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            required
+            minlength="6"
+            #passwordRef="ngModel">
+
+          <small class="text-danger" *ngIf="passwordRef.invalid && passwordRef.touched">
+            Password must be at least 6 characters.
+          </small>
+        </div>
+
+        <div class="login-options">
+          <label>
+            <input type="checkbox" name="rememberMe" [(ngModel)]="rememberMe">
+            Remember Me
+          </label>
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <p class="text-danger" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <p class="text-success" *ngIf="successMessage">
+          {{ successMessage }}
+        </p>
+
+        <button type="submit" class="login-btn">
+          Login
+        </button>
+
+      </form>
+
+      <p class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+    </div>
+
+  </div>
+</div>

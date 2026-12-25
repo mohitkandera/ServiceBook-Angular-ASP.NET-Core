@@ -1,0 +1,307 @@
+<div class="admin-bookings-page">
+
+  <div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+      <div>
+        <span class="header-label">ADMIN PANEL</span>
+
+        <h1>Manage Bookings</h1>
+
+        <p>View, manage and update all customer service bookings.</p>
+      </div>
+
+      <button
+        class="refresh-btn"
+        (click)="loadBookings()"
+        [disabled]="loading || updatingBookingId !== null">
+
+        ↻ Refresh
+
+      </button>
+
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4" *ngIf="!loading">
+
+      <!-- Total Bookings -->
+      <div class="col-lg-3 col-md-6 col-6">
+
+        <div class="stat-card total-card">
+
+          <div class="stat-icon">📋</div>
+
+          <div>
+            <span>Total Bookings</span>
+            <h2>{{ bookings.length }}</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pending -->
+      <div class="col-lg-3 col-md-6 col-6">
+
+        <div class="stat-card pending-card">
+
+          <div class="stat-icon">⏳</div>
+
+          <div>
+            <span>Pending</span>
+            <h2>{{ pendingBookings }}</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Confirmed -->
+      <div class="col-lg-3 col-md-6 col-6">
+
+        <div class="stat-card confirmed-card">
+
+          <div class="stat-icon">✓</div>
+
+          <div>
+            <span>Confirmed</span>
+            <h2>{{ confirmedBookings }}</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Completed -->
+      <div class="col-lg-3 col-md-6 col-6">
+
+        <div class="stat-card completed-card">
+
+          <div class="stat-icon">🏆</div>
+
+          <div>
+            <span>Completed</span>
+            <h2>{{ completedBookings }}</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Cancelled Count -->
+    <div class="cancelled-summary" *ngIf="!loading">
+      Cancelled Bookings:
+      <strong>{{ cancelledBookings }}</strong>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-box">
+
+      <div class="spinner-border text-warning"></div>
+
+      <h5>Loading Bookings...</h5>
+
+      <p>Please wait while we fetch booking records.</p>
+
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="booking-table-card" *ngIf="!loading">
+
+      <div class="table-heading">
+
+        <div>
+          <h3>All Customer Bookings</h3>
+          <p>Manage customer service requests here.</p>
+        </div>
+
+        <span class="record-count">
+          {{ bookings.length }} Records
+        </span>
+
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+
+            <tr>
+              <th>Booking ID</th>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Booking Date</th>
+              <th>Address</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let booking of bookings">
+
+              <!-- Booking ID -->
+              <td>
+                <strong>#{{ booking.id }}</strong>
+              </td>
+
+              <!-- Customer -->
+              <td>
+                <div class="customer-info">
+
+                  <strong>
+                    {{ booking.user?.name || 'Customer' }}
+                  </strong>
+
+                  <small>
+                    {{ booking.user?.email || 'N/A' }}
+                  </small>
+
+                  <small>
+                    User ID: {{ booking.userId }}
+                  </small>
+
+                </div>
+              </td>
+
+              <!-- Service -->
+              <td>
+                <div class="service-info">
+
+                  <strong>
+                    {{ booking.service?.name || 'Service' }}
+                  </strong>
+
+                  <small>
+                    ₹{{ booking.service?.price || 0 }}
+                  </small>
+
+                </div>
+              </td>
+
+              <!-- Date -->
+              <td>
+                {{ booking.bookingDate | date:'mediumDate' }}
+              </td>
+
+              <!-- Address -->
+              <td class="address-cell">
+                {{ booking.address || 'Not Available' }}
+              </td>
+
+              <!-- Status -->
+              <td>
+
+                <span
+                  class="status-badge"
+                  [ngClass]="getStatusClass(booking.status)">
+
+                  {{ booking.status }}
+
+                </span>
+
+              </td>
+
+              <!-- Actions -->
+              <td>
+
+                <div class="action-buttons">
+
+                  <!-- Confirm -->
+                  <button
+                    class="btn-confirm"
+                    [disabled]="
+                      updatingBookingId !== null ||
+                      !canConfirm(booking.status)
+                    "
+                    (click)="updateStatus(booking.id, 'Confirmed')">
+
+                    Confirm
+
+                  </button>
+
+                  <!-- Complete -->
+                  <button
+                    class="btn-complete"
+                    [disabled]="
+                      updatingBookingId !== null ||
+                      !canComplete(booking.status)
+                    "
+                    (click)="updateStatus(booking.id, 'Completed')">
+
+                    Complete
+
+                  </button>
+
+                  <!-- Cancel -->
+                  <button
+                    class="btn-cancel"
+                    [disabled]="
+                      updatingBookingId !== null ||
+                      !canCancel(booking.status)
+                    "
+                    (click)="updateStatus(booking.id, 'Cancelled')">
+
+                    Cancel
+
+                  </button>
+
+                </div>
+
+                <!-- Updating Message -->
+                <small
+                  class="updating-text"
+                  *ngIf="updatingBookingId === booking.id">
+
+                  Updating...
+
+                </small>
+
+              </td>
+
+            </tr>
+
+            <!-- Empty Records -->
+            <tr *ngIf="bookings.length === 0">
+
+              <td colspan="7" class="empty-box">
+
+                <div class="empty-icon">📭</div>
+
+                <h4>No Bookings Found</h4>
+
+                <p>There are currently no customer bookings.</p>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

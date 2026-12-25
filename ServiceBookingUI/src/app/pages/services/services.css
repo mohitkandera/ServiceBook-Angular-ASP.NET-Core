@@ -1,0 +1,299 @@
+.services-hero {
+  background: linear-gradient(135deg, #080f1e, #172b4d);
+  padding: 85px 20px 95px;
+  color: white;
+}
+
+.badge-text {
+  display: inline-block;
+  background: rgba(255, 159, 67, 0.15);
+  color: #ff9f43;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.services-hero h1 {
+  font-size: 45px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.services-hero p {
+  color: #c5cede;
+  font-size: 17px;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  line-height: 1.7;
+}
+
+.search-box {
+  background: white;
+  max-width: 650px;
+  margin: auto;
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 15px;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.search-box button,
+.book-btn {
+  background: #ff9f43;
+  color: #101d35;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.search-box button:hover,
+.book-btn:hover {
+  background: #f58b24;
+  transform: translateY(-2px);
+}
+
+.services-section {
+  background: #f5f7fb;
+  padding: 80px 0;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  color: #101d35;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: #718096;
+  margin-top: 10px;
+}
+
+.service-card {
+  height: 100%;
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 16px;
+  padding: 30px;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 20px rgba(16, 29, 53, 0.04);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(16, 29, 53, 0.12);
+  border-color: #ff9f43;
+}
+
+.service-icon {
+  width: 65px;
+  height: 65px;
+  background: #fff3e6;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 22px;
+}
+
+.service-content h4 {
+  color: #101d35;
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.service-content p {
+  color: #718096;
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.service-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+}
+
+.service-bottom span {
+  color: #101d35;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.book-btn {
+  padding: 10px 15px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .services-hero h1 {
+    font-size: 32px;
+  }
+
+  .services-hero {
+    padding: 65px 15px;
+  }
+
+  .services-section {
+    padding: 55px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .service-card {
+    padding: 22px;
+  }
+}
+
+
+.category-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category-filters button {
+  border: 1px solid #dce3ed;
+  background: white;
+  color: #101d35;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.category-filters button:hover,
+.category-filters button.active {
+  background: #ff9f43;
+  color: #101d35;
+  border-color: #ff9f43;
+}
+
+.footer-section {
+  background: #0b1528;
+  color: white;
+  padding: 65px 0 25px;
+}
+
+.footer-section h3 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.footer-section h5 {
+  font-weight: 750;
+  margin-bottom: 22px;
+}
+
+.footer-section p {
+  color: #aebbd0;
+  line-height: 1.8;
+}
+
+.footer-section a {
+  display: block;
+  color: #aebbd0;
+  margin-bottom: 13px;
+  transition: 0.3s;
+}
+
+.footer-section a:hover {
+  color: #ffab55;
+  padding-left: 5px;
+}
+
+.footer-line {
+  border-color: #39465a;
+  margin-top: 35px;
+}
+
+.copyright {
+  color: #aebbd0;
+  padding-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .hero-section {
+    padding: 65px 0;
+  }
+
+  .hero-visual {
+    margin: 35px 15px;
+  }
+
+  .card-one {
+    left: 0;
+  }
+
+  .card-two {
+    right: 0;
+  }
+
+  .about-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-features {
+    gap: 12px;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .visual-icon {
+    font-size: 75px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .services-section,
+  .about-section,
+  .steps-section {
+    padding: 65px 0;
+  }
+
+  .about-emoji {
+    font-size: 110px;
+  }
+
+  .cta-section h2 {
+    font-size: 30px;
+  }
+}

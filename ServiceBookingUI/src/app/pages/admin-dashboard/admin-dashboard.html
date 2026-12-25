@@ -1,0 +1,168 @@
+<div class="dashboard-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <h2>Service<span>Pro</span></h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a routerLink="/admin-dashboard" class="nav-link active">
+        <span>📊</span> Dashboard
+      </a>
+
+      <a routerLink="/admin-bookings" class="nav-link">
+        <span>📅</span> Manage Bookings
+      </a>
+
+      <a routerLink="/admin-services" class="sidebar-link">
+        <span>🛠️</span> Manage Services
+      </a>
+
+      <a routerLink="/" class="nav-link">
+        <span>🏠</span> Home Page
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>ServicePro Admin</p>
+      <small>Management System</small>
+    </div>
+
+  </aside>
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <header class="top-header">
+
+      <div>
+        <h2>Dashboard Overview</h2>
+        <p>Welcome back, Admin!</p>
+      </div>
+
+      <a routerLink="/admin-bookings" class="view-bookings-btn">
+        View All Bookings →
+      </a>
+
+    </header>
+
+
+    <!-- Statistics Cards -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon blue">📅</div>
+        <div>
+          <p>Total Bookings</p>
+          <h2>{{ totalBookings }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">🛠️</div>
+        <div>
+          <p>Total Services</p>
+          <h2>{{ totalServices }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">👥</div>
+        <div>
+          <p>Total Customers</p>
+          <h2>{{ totalCustomers }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">⏳</div>
+        <div>
+          <p>Pending Bookings</p>
+          <h2>{{ pendingBookings }}</h2>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- Recent Bookings -->
+    <section class="recent-section">
+
+      <div class="section-header">
+        <div>
+          <h3>Recent Bookings</h3>
+          <p>Latest customer booking activities</p>
+        </div>
+
+        <a routerLink="/admin-bookings">View All</a>
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        Loading dashboard data...
+      </div>
+
+      <div class="table-wrapper" *ngIf="!loading">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let booking of bookings.slice(0, 5)">
+
+              <td>#{{ booking.id }}</td>
+
+              <td>
+                {{ booking.user?.name }}
+              </td>
+
+              <td>
+                {{ booking.service?.name }}
+              </td>
+
+              <td>
+                {{ booking.bookingDate | date:'mediumDate' }}
+              </td>
+
+              <td>
+                <span class="status-badge"
+                  [ngClass]="booking.status?.toLowerCase()">
+                  {{ booking.status }}
+                </span>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="bookings.length === 0">
+              <td colspan="5" class="no-data">
+                No bookings available.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

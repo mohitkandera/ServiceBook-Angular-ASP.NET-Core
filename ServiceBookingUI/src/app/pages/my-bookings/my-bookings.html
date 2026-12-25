@@ -1,0 +1,92 @@
+<section class="bookings-page">
+
+  <!-- Header -->
+  <div class="bookings-header">
+    <div class="container">
+      <span class="header-badge">CUSTOMER DASHBOARD</span>
+      <h1>My Bookings</h1>
+      <p>Manage and track all your service bookings in one place.</p>
+    </div>
+  </div>
+
+  <div class="container bookings-container">
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-box">
+      <div class="spinner-border text-warning"></div>
+      <p>Loading your bookings...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Booking Cards -->
+    <div *ngIf="!loading && bookings.length > 0">
+
+      <div class="booking-count">
+        <h3>Your Bookings</h3>
+        <span>{{ bookings.length }} Total Bookings</span>
+      </div>
+
+      <div class="booking-card" *ngFor="let booking of bookings">
+
+        <div class="booking-top">
+
+          <div>
+            <span class="booking-label">BOOKING #{{ booking.id }}</span>
+            <h3>{{ booking.service?.name }}</h3>
+          </div>
+
+          <span class="status-badge"
+            [ngClass]="booking.status?.toLowerCase()">
+            {{ booking.status }}
+          </span>
+
+        </div>
+
+        <p class="service-description">
+          {{ booking.service?.description }}
+        </p>
+
+        <hr>
+
+        <div class="booking-details">
+
+          <div>
+            <small>Booking Date</small>
+            <strong>{{ booking.bookingDate | date:'medium' }}</strong>
+          </div>
+
+          <div>
+            <small>Service Price</small>
+            <strong class="price">₹{{ booking.service?.price }}</strong>
+          </div>
+
+          <div>
+            <small>Service Address</small>
+            <strong>{{ booking.address }}</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && bookings.length === 0 && !errorMessage"
+         class="empty-bookings">
+
+      <div class="empty-icon">📋</div>
+
+      <h2>No Bookings Yet!</h2>
+
+      <p>You haven't booked any services. Explore our services and book your first service.</p>
+
+      <a routerLink="/services" class="explore-btn">
+        Explore Services →
+      </a>
+
+   
