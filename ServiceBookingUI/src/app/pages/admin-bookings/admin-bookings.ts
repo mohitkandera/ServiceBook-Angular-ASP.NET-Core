@@ -127,16 +127,13 @@ export class AdminBookings implements OnInit {
 
           },
 
-        error: (err: any) => {
+      error: (err: any) => {
 
-  console.log('Complete Error:', err);
+  console.log('FULL BACKEND ERROR:');
+  console.log(JSON.stringify(err.error, null, 2));
 
-  console.log(
-    'Validation Details:',
-    JSON.stringify(err.error.errors, null, 2)
-  );
-
-  console.log('Backend Message:', err.error.title);
+  console.log('VALIDATION ERRORS:');
+  console.log(JSON.stringify(err.error?.errors, null, 2));
 
   this.errorMessage = 'Unable to update booking status.';
 
