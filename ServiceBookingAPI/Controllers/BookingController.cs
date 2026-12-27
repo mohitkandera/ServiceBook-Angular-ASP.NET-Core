@@ -162,3 +162,11 @@ namespace ServiceBookingAPI.Controllers
         }
     }
 }
+
+namespace ServiceBookingAPI.Controllers
+{
+    public class UpdateBookingStatusRequest
+    {
+        public string Status { get; set; } = string.Empty;
+    }
+}

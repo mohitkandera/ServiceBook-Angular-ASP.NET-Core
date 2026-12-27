@@ -1,6 +1,6 @@
 ﻿namespace ServiceBookingAPI.Models
 {
-    public class UpdateBookingsStatusRequest
+    public class UpdateBookingStatusRequest
     {
         public string Status { get; set; } = string.Empty;
     }
