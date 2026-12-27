@@ -34,12 +34,13 @@ app.UseCors("AllowAngular");
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+   
 }
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/", () => "ServiceBooking API chal rahi hai");
 
 app.Run();
