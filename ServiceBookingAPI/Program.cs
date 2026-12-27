@@ -26,16 +26,12 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-app.UseHttpsRedirection();
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseRouting();
 
 app.UseCors("AllowAngular");
-
-if (app.Environment.IsDevelopment())
-{
-   
-}
 
 app.UseAuthorization();
 
