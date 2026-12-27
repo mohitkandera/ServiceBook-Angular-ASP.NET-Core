@@ -37,6 +37,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapGet("/", () => "ServiceBooking API chal rahi hai");
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.Run();
