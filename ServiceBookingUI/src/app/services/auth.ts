@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class Auth {
 
-  private apiUrl = 'https://localhost:7064/api/Auth';
+  private apiUrl = 'https://servicebook-angular-asp-net-core.onrender.com/api/Auth';
 
   constructor(private http: HttpClient) {}
 
