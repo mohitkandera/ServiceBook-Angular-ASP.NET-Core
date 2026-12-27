@@ -18,8 +18,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAngular", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200", "https://servicebook-angular-asp-net-core.onrender.com")
-            .AllowAnyHeader()
+            .WithOrigins("http://localhost:4200", "https://servicebook-ui.onrender.com")
+           .AllowAnyHeader()
             .AllowAnyMethod();
     });
 });
