@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class BookingApi {
 
-  private apiUrl = 'https://localhost:7064/api/Bookings';
+  private apiUrl = 'https://servicebook-angular-asp-net-core.onrender.com/api/Bookings';
 
   constructor(private http: HttpClient) {}
 
