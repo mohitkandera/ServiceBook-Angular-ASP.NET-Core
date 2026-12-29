@@ -41,7 +41,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-WebApplication app1 = app;
 
 app1.MapGet("/", () => Results.Redirect("/swagger"));
 
