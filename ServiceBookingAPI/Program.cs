@@ -18,15 +18,16 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAngular", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200", "https://servicebook-ui.onrender.com")
-           .AllowAnyHeader()
+            .WithOrigins(
+                "http://localhost:4200",
+                "https://servicebook-ui.onrender.com"
+            )
+            .AllowAnyHeader()
             .AllowAnyMethod();
     });
 });
 
 var app = builder.Build();
-
-app.UseDeveloperExceptionPage();
 
 app.UseSwagger();
 app.UseSwaggerUI();
@@ -41,7 +42,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-
-app1.MapGet("/", () => Results.Redirect("/swagger"));
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.Run();
