@@ -28,11 +28,10 @@ export class BookingApi {
   }
 
 
-  updateBookingStatus(id: number, status: string): Observable<any> {
+updateBookingStatus(id: number, status: string): Observable<any> {
   return this.http.put(
     `${this.apiUrl}/${id}/status`,
-    status,
-    { headers: { 'Content-Type': 'application/json' } }
+    { status: status }
   );
 }
 }

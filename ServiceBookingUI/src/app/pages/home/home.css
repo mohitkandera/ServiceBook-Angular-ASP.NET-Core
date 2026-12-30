@@ -67,6 +67,13 @@ a {
   color: white;
   padding: 9px 22px;
 }
+.booking-btn{
+   background: lightblue;
+  border: 2px solid #ffffff;
+  color: black;
+  padding: 9px 22px;
+  margin-left: 30px;
+}
 
 .login-btn:hover {
   background: white;
