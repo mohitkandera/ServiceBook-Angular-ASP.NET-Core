@@ -30,7 +30,7 @@ export class AdminBookings implements OnInit {
   constructor(
     private bookingApi: BookingApi,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadBookings();
@@ -127,21 +127,21 @@ export class AdminBookings implements OnInit {
 
           },
 
-      error: (err: any) => {
+          error: (err: any) => {
 
-  console.log('FULL BACKEND ERROR:');
-  console.log(JSON.stringify(err.error, null, 2));
+            console.log('FULL BACKEND ERROR:');
+            console.log(JSON.stringify(err.error, null, 2));
 
-  console.log('VALIDATION ERRORS:');
-  console.log(JSON.stringify(err.error?.errors, null, 2));
+            console.log('VALIDATION ERRORS:');
+            console.log(JSON.stringify(err.error?.errors, null, 2));
 
-  this.errorMessage = 'Unable to update booking status.';
+            this.errorMessage = 'Unable to update booking status.';
 
-  this.updatingBookingId = null;
+            this.updatingBookingId = null;
 
-  this.cdr.detectChanges();
+            this.cdr.detectChanges();
 
-}
+          }
         });
 
       },
@@ -183,7 +183,7 @@ export class AdminBookings implements OnInit {
   canCancel(status: string): boolean {
 
     return status?.toLowerCase() === 'pending' ||
-           status?.toLowerCase() === 'confirmed';
+      status?.toLowerCase() === 'confirmed';
 
   }
 

@@ -21,6 +21,9 @@
       <a routerLink="/admin-services" class="nav-link">
         <span>🛠️</span> Manage Services
       </a>
+      <a  class="nav-link">
+        <span>👥</span> Total Users
+      </a>
 
       <a routerLink="/" class="nav-link">
         <span>🏠</span> Home Page
@@ -57,7 +60,7 @@
     <!-- Statistics Cards -->
     <section class="stats-grid">
 
-      <div class="stat-card">
+      <div class="stat-card"  routerLink="/admin-bookings">
         <div class="stat-icon blue">📅</div>
         <div>
           <p>Total Bookings</p>
@@ -65,7 +68,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div class="stat-card"  routerLink="/admin-services">
         <div class="stat-icon green">🛠️</div>
         <div>
           <p>Total Services</p>

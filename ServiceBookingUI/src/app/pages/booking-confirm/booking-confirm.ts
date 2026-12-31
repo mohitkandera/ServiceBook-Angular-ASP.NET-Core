@@ -19,6 +19,8 @@ export class BookingConfirm implements OnInit {
 
   customerName = localStorage.getItem('userName') || '';
   customerEmail = localStorage.getItem('userEmail') || '';
+  // customerNumber = localStorage.getItem('userNumber') || '';
+
 
   address = '';
 
